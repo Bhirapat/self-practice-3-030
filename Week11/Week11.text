@@ -1,0 +1,45 @@
+Asynchronous vs Synchronous
+Synchronous : เป็นฟังชันแบบต่อคิวทำงานทีละอันทำอันเก่าเสร็จก่อนเสมอ ตัวอย่างคือ พวก การ console.log("....) ปกติจะรันได้เลย
+
+Asynchronous : การทำงานแบบ ไม่ต้องรอ ง่ายๆฝากไว้แล้วไปทำอย่างอื่น เช่นการใช method พวก  setTimeout/promise/fetch 
+
+Promise : เป็น Asynchronous Function
+Promise มี 3 รูปแบบคือ
+pending :
+fulfill :
+reject  :
+Promise รับ parameter คือ resolve และ reject Function
+เช่น ใน function มี async function เช่น
+
+function testPromise(hasProblem){
+    return new Promise ((resolve,reject)=>{
+        setTimeout(() => (hasProblem ? reject("Fail Working") : resolve("Fully Complete")),5000
+        );
+    })
+}
+
+console.log("first")
+const workingstate = hasProblem
+console.log(workingstate(false))
+console.log("last)
+
+จาก code นี้ มันจะทำงานแค่ first และ Promise {pending} เพราะใน function testPromise มีการหน่วงจาก setTimeout ไว้อยู่ทำให้ last นั้นยังไม่ทำงาน
+แก้ได้โดยใช้
+then Catch method
+
+console.log("first")
+testPromise(true)
+.then((workingstatus) => {
+    console.log(workingstatus)
+    console.log("last")
+})
+.catch((errorMessage)=> {
+    console.log(errorMessage)
+})
+
+ใช้ then ในการรอผลลัพ จาก resolve
+และ catch จาก reject
+
+
+มาเรียนต่อหลังเบรค 2:30:00 วีค 11 หลังเบรค 1 ช่วย vite โหลดตามไม่ทัน
+
