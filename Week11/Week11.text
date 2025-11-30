@@ -1,45 +1,109 @@
-Asynchronous vs Synchronous
-Synchronous : เป็นฟังชันแบบต่อคิวทำงานทีละอันทำอันเก่าเสร็จก่อนเสมอ ตัวอย่างคือ พวก การ console.log("....) ปกติจะรันได้เลย
+Week 11 - สิ่งที่เรียนรู้และพัฒนาการ
 
-Asynchronous : การทำงานแบบ ไม่ต้องรอ ง่ายๆฝากไว้แล้วไปทำอย่างอื่น เช่นการใช method พวก  setTimeout/promise/fetch 
+เนื้อหาที่เรียน
 
-Promise : เป็น Asynchronous Function
-Promise มี 3 รูปแบบคือ
-pending :
-fulfill :
-reject  :
-Promise รับ parameter คือ resolve และ reject Function
-เช่น ใน function มี async function เช่น
+1. Synchronous vs Asynchronous
+   - Sync ทำงานเรียงคิว รออันก่อนเสร็จก่อน
+   - Async ไม่รอ ฝากไว้แล้วทำอย่างอื่นต่อ
+   - เช่น setTimeout, Promise, fetch
 
-function testPromise(hasProblem){
-    return new Promise ((resolve,reject)=>{
-        setTimeout(() => (hasProblem ? reject("Fail Working") : resolve("Fully Complete")),5000
-        );
-    })
-}
+2. Promise
+   - มี 3 สถานะ: pending, fulfilled, rejected
+   - ใช้ .then() รอผลลัพธ์จาก resolve
+   - ใช้ .catch() จับ error จาก reject
 
-console.log("first")
-const workingstate = hasProblem
-console.log(workingstate(false))
-console.log("last)
+3. Async/Await
+   - เขียนง่ายกว่า .then .catch
+   - ใช้ try/catch จัดการ error
+   - อ่านโค้ดง่ายขึ้น
 
-จาก code นี้ มันจะทำงานแค่ first และ Promise {pending} เพราะใน function testPromise มีการหน่วงจาก setTimeout ไว้อยู่ทำให้ last นั้นยังไม่ทำงาน
-แก้ได้โดยใช้
-then Catch method
+4. Fetch API
+   - ดึงข้อมูลจาก server
+   - เป็น async function
+   - ใช้ใน project จริงตลอด
 
-console.log("first")
-testPromise(true)
-.then((workingstatus) => {
-    console.log(workingstatus)
-    console.log("last")
-})
-.catch((errorMessage)=> {
-    console.log(errorMessage)
-})
+5. Promise.all()
+   - รอหลาย Promise พร้อมกัน
+   - เร็วกว่ารอทีละอัน
 
-ใช้ then ในการรอผลลัพ จาก resolve
-และ catch จาก reject
+6. Vite
+   - Build tool ที่ใช้ใน project
+   - มี HMR ทำให้ dev เร็ว
+   - build production ได้ไฟล์เล็ก
+
+สิ่งที่เข้าใจดีขึ้น
+
+ก่อนหน้านี้:
+- เคยสงสัยทำไม fetch ต้องใช้ .then() หรือ await
+- เคยเจอ Promise {pending} แล้วงง
+- ไม่รู้ว่าทำไมบางทีข้อมูลยังไม่มาแต่โค้ดวิ่งต่อไปแล้ว
+
+ตอนนี้:
+- เข้าใจแล้วว่า fetch เป็น async ต้องรอผลลัพธ์
+- รู้แล้วว่า Promise {pending} คือยังไม่เสร็จ ต้อง await
+- เข้าใจว่าโค้ด async ไม่ block การทำงาน
 
 
-มาเรียนต่อหลังเบรค 2:30:00 วีค 11 หลังเบรค 1 ช่วย vite โหลดตามไม่ทัน
+เชื่อมโยงกับ integrated project
 
+Sprint 2 กำลังทำอยู่
+
+PBI-5: แก้ไข Study Plan
+- ใช้ async/await fetch ข้อมูล
+- PATCH request update ข้อมูล
+- ต้องรอ response ก่อน update UI
+
+PBI-6: ยกเลิก Course Reservation
+- check auth ก่อน (async)
+- DELETE request
+- update UI หลังสำเร็จ
+
+สิ่งที่ใช้จริงๆ:
+- Keycloak authentication - async check token
+- fetch courses, study plans, reservations
+- update data ด้วย PATCH/DELETE
+- ตอนนี้เข้าใจแล้วว่าทำไม Cypress test บางอันต้อง cy.wait()
+
+
+Bug ที่เคยเจอและแก้ไปได้
+
+1. Cannot read property of undefined
+   → ลืม await ก่อน access data
+   → แก้: ใส่ await หรือรอใน .then()
+
+2. Data ยังไม่มาแต่ UI แสดงแล้ว
+   → ไม่ได้รอ Promise resolve
+   → แก้: ใช้ loading state รอจนข้อมูลมา
+
+3. Error ไม่ถูก catch
+   → ไม่มี try/catch หรือ .catch()
+   → แก้: ใส่ error handling ทุกที่ที่มี async
+
+4. Web Crypto API issue ใน Cypress
+   → Keycloak auth ทำงานแบบ async
+   → แก้: mock auth ใน test environment
+
+
+สิ่งที่ยังต้องพัฒนาต่อ 
+
+1. Promise chaining ที่ซับซ้อน
+   - เมื่อมีหลาย step ที่ depend กัน
+   - error handling แต่ละ step
+
+2. Error handling ให้ดีขึ้น
+   - แสดง error message ที่เข้าใจง่าย
+   - retry เมื่อ request ล้มเหลว
+   - timeout handling
+
+3. Vite configuration
+   - optimize production build
+   - config proxy สำหรับ dev
+   - environment variables
+
+4. Async กับ loops
+   - for...of loop กับ async
+   - เมื่อไหร่ใช้ Promise.all() เมื่อไหร่ await ทีละตัว
+
+5. Advanced patterns
+   - AbortController cancel requests
+   - debounce/throttle กับ async

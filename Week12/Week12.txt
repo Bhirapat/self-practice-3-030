@@ -1,0 +1,60 @@
+Week 12 - สิ่งที่เรียนรู้และพัฒนาการ
+
+เนื้อหาที่เรียนในคลาส ===
+
+1. แบบฝึกหัด getFreqOfWords
+   นับความถี่ของคำในประโยค ต้อง handle null/undefined แปลงเป็นตัวเล็กก่อน ใช้ object เก็บความถี่
+   อาจารย์ให้เพื่อนส่งในแชท เห็นหลายวิธี บางคนใช้ for loop บางคนใช้ reduce
+   ผมเลือกใช้ for...of เพราะอ่านง่าย
+
+2. Function as Parameter
+   ส่งฟังก์ชันเป็น parameter ทำให้โค้ด flexible เปลี่ยน behavior ได้
+   ตัวอย่าง: doSomethingWithNumber(5, square) กับ doSomethingWithNumber(5, double)
+   ได้ผลลัพธ์ต่างกัน
+
+3. Rest Parameters (...args)
+   รับ parameter ไม่จำกัดจำนวน ใช้ ... หน้า parameter เป็น array ใช้ loop ได้เลย
+   อาจารย์ให้ทำ sum function รับเลขกี่ตัวก็ได้
+
+4. Dynamic DOM Manipulation
+   createElement สร้าง element appendChild ใส่เข้า DOM className, id, textContent set properties
+   วนลูปสร้างหลาย elements
+   อาจารย์สอนทีละขั้น สร้าง div ธรรมดาก่อน แล้วสร้าง card ที่สมบูรณ์
+
+5. CRUD Operations
+   อาจารย์สอนแค่ Get อย่างเดียว Edit/Delete/Create จะทำ week หน้า
+   อาจารย์บอกว่ามันไม่ยาก แค่เยอะหน่อย
+
+
+สิ่งที่เข้าใจดีขึ้น
+
+ก่อนหน้านี้:
+- เคยเห็นโค้ดที่สร้าง element แต่ไม่เข้าใจว่าทำไมไม่เขียน HTML
+- สงสัยว่า CRUD คืออะไร
+- ไม่เข้าใจ rest parameters
+
+ตอนนี้:
+- เข้าใจว่า dynamic DOM flexible กว่า
+- สร้าง element จาก data ที่มาจาก API ได้
+- CRUD คือ Create Read Update Delete
+- rest parameters ใช้งานได้แล้ว
+
+
+เชื่อมโยงกับ Integrated Project
+
+PBI-5: Modify Study Plan
+- แสดง study plan เป็น cards
+- ใช้ dynamic DOM สร้างจาก data
+- มีปุ่ม Edit
+- กดแล้ว PATCH ไป backend
+
+PBI-6: Cancel Course Reservation
+- แสดง reservations เป็น list
+- มีปุ่ม Cancel
+- กดแล้ว DELETE และลบ element ออก
+
+สิ่งที่ใช้จริง:
+- fetch courses มาแสดงเป็น cards
+- fetch study plans มาแสดง
+- สร้าง dropdown จาก API
+- ลบ/แก้ไข elements โดยไม่ refresh

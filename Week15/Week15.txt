@@ -1,0 +1,48 @@
+Week 15 - สิ่งที่เรียนรู้และพัฒนาการ
+
+เนื้อหาที่เรียนในคลาส
+
+สัปดาห์นี้ไม่ได้สอนเนื้อหาใหม่
+เป็นการเช็คโปรเจค Sprint 3
+
+Sprint 4 - Course Reservation
+
+มี 3 sections
+
+Section 1: Reservation Period
+- แสดงช่วงเวลาเปิด-ปิดการจอง
+- เช่น 25/11 09:00 ถึง 26/11 12:00
+- ต้องเช็คกับวันเวลาปัจจุบัน
+- ถ้า period closed ห้ามทำอะไรเลย
+- ห้ามทั้ง declare plan และ reserve course
+
+Section 2: Your Reservations
+- แสดงวิชาที่จองไว้แล้ว
+- มีปุ่ม Remove
+- กดแล้วขึ้น confirm dialog
+- dialog ต้องมีชื่อวิชาด้วย
+- Remove แล้วต้อง:
+  1. ลบออกจาก reservations
+  2. คืนปุ่ม Reserve กลับมา
+  3. ลดเครดิตลง
+  4. อัปเดตปุ่มอื่นๆ
+
+Section 3: Course Offerings
+- แสดงวิชาที่เปิดให้จองในเทอม
+- ถ้าเลือก track แล้ว highlight วิชาของ track นั้น
+- แต่ถ้าไม่เลือก track ก็ไม่ highlight
+- ปุ่ม Reserve ให้จองวิชา
+- Cumulative credit ห้ามเกิน 9
+- ถ้าจองแล้วจะเกิน ต้อง disable ปุ่ม
+
+
+closest() - อาจารย์สอนใหม่
+
+ใช้ขึ้นไปหา parent ที่ใกล้ที่สุด
+capWord = ไปที่ parent และ ancestor
+
+e.target.closest('.course-card')
+จะไปหา parent ที่มี class course-card
+
+ดีกว่า parentElement
+เพราะไม่ต้องนับชั้น

@@ -1,0 +1,64 @@
+Week 14 - สิ่งที่เรียนรู้และพัฒนาการ
+
+เนื้อหาที่เรียนในคลาส
+
+1. Check โปรเจค Sprint 2
+   อาจารย์เช็คทุกกลุ่ม ถามว่าถึงไหนแล้ว
+   ส่วนใหญ่ทำ PBI-2 เสร็จ รอ UAT
+   บางกลุ่มติด Keycloak
+   บางกลุ่มยังไม่เจอที่ปรึกษา
+   
+   อาจารย์ให้ทำโปรเจคต่อ แล้วตรวจทีละกลุ่ม
+   ใครที่ตรวจแล้วไปกินข้าวได้
+
+2. Date Object พื้นฐาน
+   new Date() - สร้างวันเวลาปัจจุบัน
+   getFullYear(), getMonth(), getDate()
+   getHours(), getMinutes(), getSeconds()
+   getDay() - วันในสัปดาห์ (0-6)
+
+3. Date Formatting
+   format เป็น dd/mm/yyyy
+   format เป็น yyyy-mm-dd
+   ใช้ padStart() เติม 0 ข้างหน้า
+
+4. Intl.DateTimeFormat
+   อาจารย์สอนใหม่ ไม่เคยเจอมาก่อน
+   format วันที่ตาม locale
+   th-TH, en-US, ja-JP
+   resolvedOptions() ดู system preference
+   timeZone, locale
+
+5. Timezone Handling
+   แสดงเวลาตาม timezone ต่างๆ
+   Asia/Bangkok, Asia/Tokyo, Europe/London
+   อาจารย์ demo เปลี่ยน timezone ใน browser
+   เห็นชัดว่าเวลาเปลี่ยนตาม
+
+6. Date Comparison
+   ใช้ <, >, <=, >= เปรียบเทียบได้เลย
+   openTime < closeTime → true/false
+   
+   *** ระวัง ===  ใช้ไม่ได้ ***
+   ต้องแปลงเป็น timestamp ก่อน
+   aTime.getTime() === bTime.getTime()
+
+7. Validate Time Range
+   สำหรับ Sprint 3-4
+   เช็คว่าจองในช่วงที่ถูกต้องไหม
+   เช็คว่าเวลาเริ่มน้อยกว่าเวลาสิ้นสุดไหม
+
+
+สิ่งที่เข้าใจดีขึ้น
+
+ก่อนหน้านี้:
+- ไม่รู้วิธี format วันที่
+- ไม่รู้ว่า getMonth() เริ่มจาก 0
+- ไม่เคยใช้ Intl.DateTimeFormat
+- สงสัยว่าเปรียบเทียบ Date ยังไง
+
+ตอนนี้:
+- รู้แล้วว่า format ได้หลายแบบ
+- เข้าใจว่า month เริ่มจาก 0 (0=มกราคม)
+- รู้จัก Intl.DateTimeFormat แล้ว ใช้ได้
+- รู้ว่าเปรียบเทียบใช้ < > ได้ แต่ === ไม่ได้

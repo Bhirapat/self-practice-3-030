@@ -1,0 +1,65 @@
+Week 13 - สิ่งที่เรียนรู้และพัฒนาการ
+
+สรุปคร่าวๆวีคนี้
+CRUD ครบแล้ว
+เชื่อมกับ week 11-12 ได้ดี
+async/await + dynamic DOM + CRUD = complete app
+
+อาจารย์สอนละเอียด แต่ติดตรงเรื่อง export/import
+ต้องระวังให้ดี ลืมทีเดียวแล้ว error เลย
+
+เข้าใจแล้วว่าทำไมต้องแยกไฟล์
+ถ้าเขียนรวมกันหมด code จะยาวมาก
+แยกแล้วอ่านง่าย maintain ง่าย ถึงแม้ใน project ผม ทุกอย่างจะรวมกันใน app.js / reserve.js ก็เถอะ
+
+เนื้อหาที่เรียนในคลาส
+
+1. Complete CRUD Operations
+   ต่อจาก week 12 ที่ทำแค่ Get
+   สัปดาห์นี้ทำ Create, Update, Delete ให้ครบ
+   อาจารย์สอนทีละตัว แล้วให้ลองทำตาม
+
+2. Create - เพิ่มข้อมูลใหม่
+   รับข้อมูลจาก form
+   validate ก่อนส่ง
+   POST ไป API
+   render ใหม่
+   ล้าง form
+
+3. Update - แก้ไขข้อมูล
+   fetch ข้อมูลเดิมมาก่อน
+   แสดงใน form หรือ modal
+   แก้ไขแล้วส่ง PATCH
+   render ใหม่
+
+4. Delete - ลบข้อมูล
+   confirm ก่อนลบ
+   DELETE ไป API
+   ลบออกจาก DOM
+   หรือ render ใหม่
+
+5. Module Pattern
+   แยก code เป็นหลายไฟล์
+   export/import functions
+   อาจารย์สอนว่าต้อง export ก่อน import
+   ถ้าลืมจะ error
+
+6. Error Handling
+   ต้อง try/catch ทุก async function
+   check response.ok
+   แสดง error message ที่เข้าใจ
+   console.error สำหรับ debug
+
+พวกนี้คือเนื้อหาที่ผมได้รู้จากวีคนี้
+อันนี้จะเป็น ที่ได้รู้เพิ่มขึ้นจากวีคนี้
+
+CRUD ไม่ยากอย่างที่คิด
+แค่รู้ว่าแต่ละตัวทำอะไร
+- Create: POST
+- Read: GET
+- Update: PATCH/PUT
+- Delete: DELETE
+
+สำคัญคือต้อง handle error
+ไม่งั้นพอมีปัญหาจะไม่รู้เลยว่าผิดตรงไหน แต่ใน project ผมไม่ได้ใส่ delete ไปเพราะผมยัง งงๆ อยู่เลย
+
